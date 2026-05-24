@@ -1,0 +1,796 @@
+/* ==========================================
+   AetherForge Premium Cyberpunk HUD Stylesheet
+   ========================================== */
+
+/* 🤖 基础变量与根声明 */
+:root {
+    --bg-dark: #06070a;
+    --bg-card: rgba(10, 14, 20, 0.7);
+    --bg-card-hover: rgba(15, 23, 36, 0.85);
+    --border-color: rgba(56, 139, 253, 0.18);
+    --border-color-glow: rgba(56, 139, 253, 0.45);
+    
+    /* 核心科技发光色 */
+    --tech-blue: hsl(205, 100%, 50%);
+    --tech-blue-fade: rgba(0, 149, 255, 0.1);
+    --tech-cyan: hsl(180, 100%, 45%);
+    --tech-cyan-glow: rgba(0, 255, 255, 0.35);
+    --tech-gold: hsl(45, 100%, 55%);
+    --tech-gold-glow: rgba(255, 200, 0, 0.35);
+    --warn-red: hsl(0, 100%, 55%);
+    --warn-red-glow: rgba(255, 30, 30, 0.45);
+    --green-yield: hsl(125, 100%, 45%);
+    --green-yield-glow: rgba(0, 255, 50, 0.35);
+    
+    --font-cyber: 'Outfit', 'Inter', -apple-system, sans-serif;
+    --transition-fast: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 🏢 结构体与全局重置 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--tech-blue) rgba(0, 0, 0, 0.3);
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: #e1e7f0;
+    font-family: var(--font-cyber);
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 🛰️ 网格布局容器 */
+.hud-container {
+    display: grid;
+    grid-template-rows: 60px 1fr 30px;
+    height: 100vh;
+    padding: 6px;
+    gap: 6px;
+}
+
+/* 🛰️ 头部系统状态栏 */
+.hud-header {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.hud-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 5%;
+    width: 90%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--tech-blue), transparent);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pulse-indicator {
+    width: 10px;
+    height: 10px;
+    background-color: var(--tech-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--tech-cyan);
+    animation: pulse 1.8s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.9); opacity: 0.5; box-shadow: 0 0 4px var(--tech-cyan); }
+    100% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 12px var(--tech-cyan); }
+}
+
+.header-left h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #fff, var(--tech-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.version-tag {
+    font-size: 10px;
+    color: var(--tech-cyan);
+    border: 1px solid var(--tech-cyan);
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    background-color: rgba(0, 255, 255, 0.05);
+}
+
+.header-title-main {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--tech-gold);
+    letter-spacing: 4px;
+    text-shadow: 0 0 8px var(--tech-gold-glow);
+}
+
+.header-right {
+    font-size: 12px;
+    font-family: monospace;
+    display: flex;
+    gap: 20px;
+    color: #8fa0be;
+}
+
+.system-status {
+    color: var(--tech-cyan);
+}
+
+/* 🏢 主屏大厅 (三栏 Grid 布局) */
+.hud-main {
+    display: grid;
+    grid-template-columns: 360px 1fr 400px;
+    gap: 6px;
+    overflow: hidden;
+}
+
+/* 🛡️ 面板级容器 */
+.hud-panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: var(--transition-fast);
+}
+
+.hud-panel:hover {
+    border-color: var(--border-color-glow);
+    box-shadow: 0 0 15px rgba(56, 139, 253, 0.05);
+}
+
+.panel-header {
+    background-color: rgba(56, 139, 253, 0.03);
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.panel-icon {
+    font-size: 16px;
+}
+
+.panel-header h2 {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #e1e7f0;
+    text-shadow: 0 0 8px rgba(255,255,255,0.1);
+}
+
+.panel-content {
+    flex: 1;
+    padding: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-content.scrollable {
+    overflow-y: auto;
+}
+
+/* 🎛️ 左侧控制器滑动条设计 */
+.control-group {
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    background-color: rgba(255, 255, 255, 0.01);
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 14px;
+}
+
+.control-group h3 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--tech-cyan);
+    margin-bottom: 12px;
+    border-left: 2px solid var(--tech-cyan);
+    padding-left: 8px;
+}
+
+.slider-box {
+    margin-bottom: 12px;
+}
+
+.slider-box label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #8fa0be;
+    margin-bottom: 6px;
+}
+
+.slider-box label span {
+    font-weight: 600;
+    color: #fff;
+    font-family: monospace;
+}
+
+/* 极致拟物发光控制滑块 */
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: rgba(56, 139, 253, 0.1);
+    border-radius: 2px;
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--tech-cyan);
+    box-shadow: 0 0 8px var(--tech-cyan-glow);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.3);
+    background-color: #fff;
+    box-shadow: 0 0 12px var(--tech-cyan);
+}
+
+.dropdown-box {
+    margin-top: 10px;
+}
+
+.dropdown-box label {
+    font-size: 11px;
+    color: #8fa0be;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.dropdown-box select {
+    width: 100%;
+    background-color: #0b0e14;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    color: #fff;
+    padding: 8px;
+    font-size: 11px;
+    outline: none;
+    cursor: pointer;
+    font-family: var(--font-cyber);
+    transition: var(--transition-fast);
+}
+
+.dropdown-box select:hover {
+    border-color: var(--tech-cyan);
+}
+
+/* 🗺️ 中央技术演进树拓扑设计 */
+.tech-tree-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#tech-tree-svg {
+    background-color: rgba(255, 255, 255, 0.005);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.node-group {
+    cursor: pointer;
+}
+
+.node-circle {
+    fill: #0b0e14;
+    stroke: var(--border-color);
+    stroke-width: 2px;
+    transition: var(--transition-fast);
+}
+
+.node-group:hover .node-circle {
+    stroke: var(--tech-cyan);
+    fill: rgba(0, 255, 255, 0.05);
+    transform: scale(1.05);
+    transform-origin: center;
+}
+
+.node-group.active-node .node-circle {
+    stroke: var(--tech-cyan);
+    fill: var(--tech-cyan-glow);
+    stroke-width: 3px;
+    filter: drop-shadow(0 0 8px var(--tech-cyan));
+}
+
+.node-text {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #8fa0be;
+    text-anchor: middle;
+    transition: var(--transition-fast);
+}
+
+.node-group:hover .node-text,
+.node-group.active-node .node-text {
+    fill: #fff;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+}
+
+.svg-link {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.05);
+    stroke-width: 1.5px;
+    transition: var(--transition-fast);
+}
+
+.svg-link.active-link {
+    stroke: var(--tech-cyan);
+    stroke-width: 2px;
+    stroke-dasharray: 4;
+    animation: flow 15s linear infinite;
+}
+
+@keyframes flow {
+    to { stroke-dashoffset: -100; }
+}
+
+.tech-info-card {
+    background-color: rgba(255, 255, 255, 0.015);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 4px;
+    padding: 16px;
+    margin-top: 10px;
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.card-title-row h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--tech-gold);
+}
+
+.card-status-badge {
+    font-size: 9px;
+    background-color: var(--tech-cyan-glow);
+    color: var(--tech-cyan);
+    border: 1px solid var(--tech-cyan);
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-weight: 600;
+}
+
+.tech-info-card p {
+    font-size: 12px;
+    color: #8fa0be;
+    line-height: 1.6;
+}
+
+.card-metrics {
+    display: flex;
+    margin-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    padding-top: 8px;
+}
+
+.card-metrics .metric {
+    font-size: 11px;
+    color: #8fa0be;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.card-metrics .metric .m-val {
+    color: #fff;
+    font-weight: 600;
+}
+
+/* 📈 右侧推演看板仪表盘设计 */
+.dashboard-card {
+    background-color: rgba(255, 255, 255, 0.012);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 4px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.dashboard-card h3 {
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: 0.5px;
+}
+
+.alert-status {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--tech-cyan);
+    border: 1px solid var(--tech-cyan);
+    background-color: var(--tech-cyan-glow);
+    padding: 2px 6px;
+    border-radius: 2px;
+}
+
+.alert-status.danger {
+    color: var(--warn-red);
+    border-color: var(--warn-red);
+    background-color: var(--warn-red-glow);
+    animation: flash 1s infinite alternate;
+}
+
+@keyframes flash {
+    0% { box-shadow: 0 0 2px var(--warn-red); }
+    100% { box-shadow: 0 0 10px var(--warn-red); }
+}
+
+.chart-container {
+    background-color: #0b0e14;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    font-size: 9px;
+    color: #8fa0be;
+}
+
+.leg-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.leg-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.leg-dot.active-color { background-color: var(--tech-cyan); }
+.leg-dot.leak-color { background-color: var(--tech-gold); }
+.leg-dot.thermal-color { background-color: var(--warn-red); }
+
+/* 双子卡片布局 */
+.inline-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+}
+
+.half-card {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.border-left {
+    border-left: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.half-card h3 {
+    margin-bottom: 12px;
+    font-size: 11px;
+    color: #8fa0be;
+}
+
+/* 环形进度仪设计 */
+.radial-container {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.radial-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.03);
+    stroke-width: 6px;
+}
+
+.radial-progress {
+    fill: none;
+    stroke: var(--tech-cyan);
+    stroke-width: 6px;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transition: stroke-dasharray 0.35s ease;
+}
+
+.radial-progress.dark-silicon-color {
+    stroke: var(--warn-red);
+}
+
+.radial-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.num-highlight {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--tech-cyan);
+    font-family: monospace;
+}
+
+.num-highlight.warn {
+    color: var(--warn-red);
+}
+
+.txt-sub {
+    font-size: 8px;
+    color: #8fa0be;
+    margin-top: 1px;
+}
+
+/* 晶圆良率面板表格 */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.metric-item {
+    background-color: rgba(255,255,255,0.01);
+    border: 1px solid rgba(255,255,255,0.02);
+    border-radius: 3px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.item-label {
+    font-size: 9px;
+    color: #8fa0be;
+}
+
+.item-val {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    font-family: monospace;
+}
+
+.highlight-cost {
+    background-color: rgba(255, 200, 0, 0.02);
+    border-color: rgba(255, 200, 0, 0.06);
+}
+
+.highlight-cost .item-val {
+    color: var(--tech-gold);
+    text-shadow: 0 0 4px var(--tech-gold-glow);
+}
+
+.yield-glow {
+    color: var(--green-yield) !important;
+    text-shadow: 0 0 4px var(--green-yield-glow);
+}
+
+.speedup-glow {
+    color: var(--tech-cyan) !important;
+    text-shadow: 0 0 4px var(--tech-cyan-glow);
+}
+
+/* 📋 底部安全警告与消息终端 */
+.hud-footer {
+    background-color: #040507;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    font-size: 11px;
+    font-family: monospace;
+}
+
+.terminal-prompt {
+    color: var(--tech-cyan);
+    white-space: nowrap;
+}
+
+.terminal-msg {
+    color: #8fa0be;
+    flex: 1;
+    margin-left: 8px;
+}
+
+/* 美化自定义滚动条 */
+.scrollable::-webkit-scrollbar {
+    width: 4px;
+}
+
+.scrollable::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scrollable::-webkit-scrollbar-thumb {
+    background: rgba(56, 139, 253, 0.15);
+    border-radius: 2px;
+}
+
+.scrollable::-webkit-scrollbar-thumb:hover {
+    background: var(--tech-cyan);
+}
+
+/* ==========================================
+   🔮 3D Advanced chiplets Stacking Styles
+   ========================================== */
+
+.stack-3d-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--tech-gold);
+    letter-spacing: 1px;
+    margin-top: 14px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.05);
+    padding-top: 12px;
+    text-shadow: 0 0 4px var(--tech-gold-glow);
+}
+
+.stack-3d-stage {
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    border-radius: 4px;
+    height: 200px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.stack-3d-canvas {
+    width: 260px;
+    height: 180px;
+    perspective: 800px;
+    perspective-origin: 50% 30%;
+    transform-style: preserve-3d;
+    display: flex;
+    flex-direction: column-reverse; /* 层叠从下往上 */
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* 立体硅片层 */
+.die-layer-3d {
+    width: 130px;
+    height: 70px;
+    background-color: rgba(0, 149, 255, 0.15);
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    position: absolute;
+    transform: rotateX(55deg) rotateZ(-30deg) translateZ(calc(var(--layer-idx) * 20px));
+    transform-style: preserve-3d;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.1), inset 0 0 15px rgba(0, 255, 255, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 侧边发光发热厚度面 */
+.die-layer-3d::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: inherit;
+    transform: rotateX(-90deg);
+    transform-origin: bottom;
+    filter: brightness(0.7);
+}
+
+.die-layer-3d::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -4px;
+    width: 4px;
+    height: 100%;
+    background: inherit;
+    transform: rotateY(90deg);
+    transform-origin: right;
+    filter: brightness(0.8);
+}
+
+/* 核心散热片基底 */
+.heatsink-base-3d {
+    width: 160px;
+    height: 90px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    position: absolute;
+    transform: rotateX(55deg) rotateZ(-30deg) translateZ(-15px);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 8px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+}
+
+.die-layer-label {
+    font-size: 9px;
+    font-weight: 800;
+    color: #fff;
+    font-family: monospace;
+    transform: rotateZ(0deg) translateZ(1px); /* 贴在层面上 */
+    text-shadow: 0 0 4px rgba(0,0,0,0.8);
+}
+
+.stack-3d-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #8fa0be;
+    margin-top: 8px;
+    border-top: 1px dashed rgba(255, 255, 255, 0.05);
+    padding-top: 8px;
+}
+
+.val-stat-glow {
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 0 0 4px var(--tech-cyan-glow);
+}
+
+.val-stat-glow.warn {
+    color: var(--warn-red);
+    text-shadow: 0 0 6px var(--warn-red-glow);
+}

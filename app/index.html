@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherForge: 硬件发展多维瓶颈与演进推演系统</title>
+    <!-- 引入高阶科技字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="hud-container">
+        <!-- 🛰️ 头部系统状态栏 -->
+        <header class="hud-header">
+            <div class="header-left">
+                <span class="pulse-indicator"></span>
+                <h1>AetherForge</h1>
+                <span class="version-tag">SYSTEM v4.0</span>
+            </div>
+            <div class="header-title-main">硬件发展多维瓶颈与演进推演系统</div>
+            <div class="header-right">
+                <span id="date-time">UTC-TIME: 2026-05-24 18:32:20</span>
+                <span class="system-status">SECURE // LINK OK</span>
+            </div>
+        </header>
+
+        <!-- 🏢 核心推演大厅 (Grid 布局) -->
+        <main class="hud-main">
+            <!-- 🎛️ 左侧控制面板 -->
+            <section class="hud-panel left-panel">
+                <div class="panel-header">
+                    <span class="panel-icon">⚙️</span>
+                    <h2>推演参数控制器 (CONTROLLERS)</h2>
+                </div>
+                <div class="panel-content scrollable">
+                    <!-- 物理微缩 -->
+                    <div class="control-group">
+                        <h3>⚡ 物理与 Dennard 微缩</h3>
+                        <div class="slider-box">
+                            <label>工作电压 Vdd: <span id="val-vdd">0.85</span> V</label>
+                            <input type="range" id="input-vdd" min="0.3" max="3.0" step="0.05" value="0.85">
+                        </div>
+                        <div class="slider-box">
+                            <label>工作频率 f: <span id="val-freq">3.5</span> GHz</label>
+                            <input type="range" id="input-freq" min="0.1" max="10.0" step="0.1" value="3.5">
+                        </div>
+                        <div class="slider-box">
+                            <label>晶体管总数 N: <span id="val-transistors">15.0</span> Billion</label>
+                            <input type="range" id="input-transistors" min="1.0" max="100.0" step="0.5" value="15.0">
+                        </div>
+                    </div>
+
+                    <!-- 架构瓶颈 -->
+                    <div class="control-group">
+                        <h3>🧠 多核暗硅与存储</h3>
+                        <div class="slider-box">
+                            <label>理论核心数: <span id="val-cores">64</span> Cores</label>
+                            <input type="range" id="input-cores" min="2" max="256" step="2" value="64">
+                        </div>
+                        <div class="slider-box">
+                            <label>并行化比例 p: <span id="val-p">92</span> %</label>
+                            <input type="range" id="input-p" min="50" max="99.9" step="0.5" value="92">
+                        </div>
+                        <div class="dropdown-box">
+                            <label>存储通道架构</label>
+                            <select id="select-mem">
+                                <option value="ddr5" selected>DDR5 (传统分离通道 - 120ns 延迟)</option>
+                                <option value="hbm3">HBM3 (硅中介层超宽通道 - 40ns 延迟)</option>
+                                <option value="optical">硅光/3D堆叠 (零延迟阻抗通道 - 5ns 延迟)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 🔮 Advanced 3D Advanced Stacking -->
+                    <div class="control-group">
+                        <h3>🔮 3D Advanced Stacking (先进堆叠)</h3>
+                        <div class="slider-box">
+                            <label>垂直堆叠层数: <span id="val-stack-layers">4</span> Layers</label>
+                            <input type="range" id="input-stack-layers" min="1" max="8" step="1" value="4">
+                        </div>
+                        <div class="slider-box">
+                            <label>TSV 导热孔密度: 10^<span id="val-tsv-density">4</span> /mm²</label>
+                            <input type="range" id="input-tsv-density" min="2" max="6" step="1" value="4">
+                        </div>
+                        <div class="slider-box">
+                            <label>TIM 导热系数: <span id="val-tim-k">5.0</span> W/m·K</label>
+                            <input type="range" id="input-tim-k" min="1.0" max="20.0" step="0.5" value="5.0">
+                        </div>
+                    </div>
+
+                    <!-- 晶圆经济学 -->
+                    <div class="control-group">
+                        <h3>📊 晶圆制造成本</h3>
+                        <div class="slider-box">
+                            <label>单晶圆加工费: $ <span id="val-wafer-cost">12,000</span></label>
+                            <input type="range" id="input-wafer-cost" min="1000" max="30000" step="500" value="12000">
+                        </div>
+                        <div class="slider-box">
+                            <label>芯片 Die 面积: <span id="val-die-area">150</span> mm²</label>
+                            <input type="range" id="input-die-area" min="10" max="800" step="10" value="150">
+                        </div>
+                        <div class="slider-box">
+                            <label>缺陷密度 D0: <span id="val-defect">0.20</span> /cm²</label>
+                            <input type="range" id="input-defect" min="0.05" max="2.0" step="0.05" value="0.20">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 🗺️ 中央技术演进树拓扑 -->
+            <section class="hud-panel center-panel">
+                <div class="panel-header">
+                    <span class="panel-icon">🌿</span>
+                    <h2>技术节点演进拓扑 (TECH-TREE EVOLUTION)</h2>
+                </div>
+                <div class="panel-content tech-tree-container">
+                    <svg id="tech-tree-svg" width="100%" height="240">
+                        <!-- 动态曲线与节点渲染将由 JS 控制 -->
+                    </svg>
+                    <!-- 激活节点的详细参数卡片 -->
+                    <div id="tech-card" class="tech-info-card">
+                        <div class="card-title-row">
+                            <h3 id="card-node-name">GAAFET 纳米片</h3>
+                            <span class="card-status-badge">ACTIVE NODE</span>
+                        </div>
+                        <p id="card-node-desc">采用四环绕栅极结构，彻底解决漏电，是挺进3nm及以下工艺的黄金物理底座。</p>
+                        <div class="card-metrics">
+                            <div class="metric">
+                                <span class="m-label">节点漏电降低比</span>
+                                <span class="m-val" id="card-node-factor">55%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 🔮 3D 晶粒垂直堆叠三维发光仿真区 -->
+                    <div class="stack-3d-title">🛡️ 3D Advanced Chiplets Stacking Thermal Conduction (3D 垂直堆叠热阻传导仿真)</div>
+                    <div class="stack-3d-stage">
+                        <div id="stack-3d-canvas" class="stack-3d-canvas">
+                            <!-- 由 JS 渲染的 3D 发光硅片层 -->
+                        </div>
+                    </div>
+                    <div class="stack-3d-stats">
+                        <span class="stat-item">最高层芯片结温 Tj: <span id="val-max-tj" class="val-stat-glow">35.2 °C</span></span>
+                        <span class="stat-item">动态降频保护: <span id="val-throttling" class="val-stat-glow">0% (状态稳定)</span></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 📈 右侧仪表推演面板 -->
+            <section class="hud-panel right-panel">
+                <div class="panel-header">
+                    <span class="panel-icon">📊</span>
+                    <h2>多维瓶颈推演看板 (DEDUCTION DASHBOARD)</h2>
+                </div>
+                <div class="panel-content scrollable">
+                    <!-- 物理功耗墙折线图 -->
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>⚡ 物理功耗墙模拟 (Power Wall)</h3>
+                            <span id="power-wall-status" class="alert-status">NORMAL</span>
+                        </div>
+                        <div class="chart-container">
+                            <svg id="power-chart" width="100%" height="150">
+                                <!-- 功耗折线路径 -->
+                            </svg>
+                        </div>
+                        <div class="chart-legend">
+                            <span class="leg-item"><span class="leg-dot active-color"></span>有功功耗</span>
+                            <span class="leg-item"><span class="leg-dot leak-color"></span>泄漏功耗</span>
+                            <span class="leg-item"><span class="leg-dot thermal-color"></span>热墙极限 (150W)</span>
+                        </div>
+                    </div>
+
+                    <!-- 暗硅占比环形图 -->
+                    <div class="dashboard-card inline-cards">
+                        <div class="half-card">
+                            <h3>🧠 暗硅限制激活核数</h3>
+                            <div class="radial-container">
+                                <svg class="radial-svg" width="100" height="100">
+                                    <circle class="radial-bg" cx="50" cy="50" r="40"></circle>
+                                    <circle class="radial-progress" id="cores-radial" cx="50" cy="50" r="40"></circle>
+                                </svg>
+                                <div class="radial-center">
+                                    <span id="txt-active-cores" class="num-highlight">12</span>
+                                    <span class="txt-sub">可激活</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="half-card border-left">
+                            <h3>❌ 芯片暗硅闲置率</h3>
+                            <div class="radial-container">
+                                <svg class="radial-svg" width="100" height="100">
+                                    <circle class="radial-bg" cx="50" cy="50" r="40"></circle>
+                                    <circle class="radial-progress dark-silicon-color" id="dark-radial" cx="50" cy="50" r="40"></circle>
+                                </svg>
+                                <div class="radial-center">
+                                    <span id="txt-dark-percent" class="num-highlight warn">81%</span>
+                                    <span class="txt-sub">暗硅</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 晶圆良率与成本表格 -->
+                    <div class="dashboard-card">
+                        <h3>🪙 晶圆良率与单片 Good Die 成本</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <span class="item-label">单晶圆可切晶粒 (DPW)</span>
+                                <span id="val-dpw" class="item-val">421</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="item-label">芯片 Yield 屈服率</span>
+                                <span id="val-yield" class="item-val yield-glow">84.2 %</span>
+                            </div>
+                            <div class="metric-item highlight-cost">
+                                <span class="item-label">单个 Good Die 裸片成本</span>
+                                <span id="val-good-cost" class="item-val">$ 33.8</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="item-label">综合系统加速比 (S)</span>
+                                <span id="val-speedup" class="item-val speedup-glow">12.4 x</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 📋 底部安全警告与消息终端 -->
+        <footer class="hud-footer">
+            <span class="terminal-prompt">AETHERFORGE:// TERMINAL_OUTPUT > </span>
+            <marquee class="terminal-msg" id="terminal-marquee" scrollamount="3">系统运行中。当前 Dennard 微缩规律处于稳定范围，拉动参数触发微缩边界与多维瓶颈计算...</marquee>
+        </footer>
+    </div>
+
+    <!-- 💡 核心 JavaScript 引用 -->
+    <script src="app.js"></script>
+</body>
+</html>
